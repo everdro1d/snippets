@@ -1,0 +1,39 @@
+{
+    "contributes": {
+        "snippets": [
+            {
+                "language": [ "lua" ],
+                "path": "./general/lua.json"
+            },
+            {
+                "language": [ "lua" ],
+                "path": "./project-specific/nvim-lua.json"
+            },
+            {
+                "language": [ "markdown" ],
+                "path": "./general/markdown.json"
+            },
+            {
+                "language": [ "sh" ],
+                "path": "./general/sh.json"
+            },
+            {
+                "language": [ "sh" ],
+                "path": "./general/ansi-color-codes.json"
+            },
+            {
+                "language": [ "scissors-snippet" ],
+                "path": "./scissors-snippet.json"
+            },
+            {
+                "language": [ "all" ],
+                "path": "./all.json"
+            }
+        ]
+    },
+    "name": "dro1d-snippets",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/everdro1d/snippets.git"
+    }
+}

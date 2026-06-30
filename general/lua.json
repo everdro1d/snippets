@@ -1,0 +1,147 @@
+{
+    "count occurrences in string": {
+        "body": "local count = select(2, ${1:str}:gsub(\"${2:find}\", \"\"))",
+        "prefix": "count occurrences in string"
+    },
+
+    "find all in string": {
+        "body": [
+            "local ${1:matches} = {}",
+            "for match in ${2:str}:gmatch(${3:pattern}) do",
+            "\ttable.insert(${1:matches}, match)",
+            "end"
+        ],
+        "prefix": "find all in string"
+    },
+
+    "for each (list)": {
+        "body": [
+            "for _, ${1:v} in pairs(${2:table}) do",
+            "\t$0",
+            "end"
+        ],
+        "prefix": "for each (list)"
+    },
+
+    "for each line (of file)": {
+        "body": [
+            "for line in io.lines(${1:filepath}) do",
+            "\t$0",
+            "end"
+        ],
+        "prefix": [
+            "for each line (file)",
+            "read file (as lines)"
+        ]
+    },
+
+    "home": {
+        "body": "os.getenv(\"HOME\")",
+        "prefix": "home dir"
+    },
+
+    "if .. then .. else": {
+        "body": [
+            "if ${1:true} then",
+            "\t$2",
+            "else",
+            "\t$0",
+            "end"
+        ],
+        "filetype": "lua",
+        "prefix": "if .. then .. else"
+    },
+
+    "lf (local function)": {
+        "body": [
+            "local function $1()",
+            "\t$0",
+            "end"
+        ],
+        "prefix": "lf (local function)"
+    },
+
+    "path of this file": {
+        "body": "local pathOfThisLuaFile = debug.getinfo(1, \"S\").source:sub(2)",
+        "prefix": "path of this lua file"
+    },
+
+    "path separator (os-independent)": {
+        "body": "local osPathSep = package.config:sub(1, 1)",
+        "prefix": "path separator (os-independent)"
+    },
+
+    "read file": {
+        "body": [
+            "local file, errmsg = io.open(${1:path}, \"r\")",
+            "assert(file, errmsg)",
+            "local content = file:read(\"*a\")",
+            "file:close()"
+        ],
+        "prefix": "read file"
+    },
+
+    "round number": {
+        "body": "local roundedNum = tonumber(string.format(\"%.${1:decimals}f\", exactNum))",
+        "prefix": "round number"
+    },
+
+    "sort (table)": {
+        "body": "table.sort(${1:table}, function(a, b) return ${2:a} > ${3:b} end)",
+        "prefix": "sort (table)"
+    },
+
+    "split (gmatch)": {
+        "body": [
+            "local acc = {}",
+            "for part in ${1:str}:gmatch(\"(.-)\" .. ${2:delimiter}) do",
+            "\ttable.insert(acc, part)",
+            "end"
+        ],
+        "filetype": "lua",
+        "prefix": "split (gmatch)"
+    },
+
+    "tre (then return end)": {
+        "body": "then return end",
+        "prefix": "tre (then return end)"
+    },
+
+    "url-decode": {
+        "body": [
+            "---@param str string",
+            "---@return string",
+            "local function url_decode(str)",
+            "\treturn str:gsub(\"+\", \" \")",
+            "\t\t:gsub(\"%%(%x%x)\", function(h) return string.char(tonumber(h, 16)) end)",
+            "end"
+        ],
+        "prefix": "decode URL"
+    },
+
+    "url-encode": {
+        "body": [
+            "---@param unencoded string",
+            "---@return string",
+            "local function urlEncode(unencoded)",
+            "\tlocal encoded = unencoded:gsub(",
+                "\t\t\"([^%w%-_.~])\",",
+                "\t\tfunction(c) return string.format(\"%%%02X\", string.byte(c)) end",
+                "\t)",
+                "\treturn encoded",
+                "end"
+        ],
+        "prefix": "encode URL"
+    },
+
+    "write file": {
+        "body": [
+            "local file, errmsg = io.open(${1:path}, \"w\")",
+            "assert(file, errmsg)",
+            "file:write(${2:content})",
+            "file:close()"
+        ],
+        "description": "Overwriting file, for appending use `a` instead of `w`.",
+        "prefix": "write file"
+    }
+}
